@@ -49,9 +49,7 @@
 </div>
 
 <script>
-  const birthdayTime = new Date();
-  birthdayTime.setHours(24, 0, 0, 0); // midnight
-
+  const birthdayTime = new Date(new Date().getTime() + 5*60*1000); // 5 minutes from now
   const countdown = document.getElementById("countdown");
   const birthday = document.getElementById("birthday");
 
