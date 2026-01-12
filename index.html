@@ -2,77 +2,137 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Happy Birthday ❤️</title>
+  <title>For My Love 💖</title>
   <style>
     body {
-      background: #0f172a;
-      color: white;
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
       font-family: 'Arial', sans-serif;
-      text-align: center;
-      padding: 30px;
+      overflow: hidden;
     }
-    h1 {
-      font-size: 40px;
-    }
+
     #countdown {
-      font-size: 30px;
-      margin-top: 20px;
+      font-size: 60px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
     }
-    .hidden {
-      display: none;
+
+    .message {
+      position: absolute;
+      font-size: 20px;
+      color: white;
+      background: rgba(255, 105, 180, 0.85);
+      padding: 10px 16px;
+      border-radius: 20px;
+      animation: float 6s linear forwards;
+      white-space: nowrap;
     }
-    button {
-      padding: 12px 25px;
-      font-size: 18px;
-      border: none;
-      border-radius: 8px;
-      background: pink;
-      cursor: pointer;
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-20vh);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      animation: confetti-fall 4s linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      from {
+        transform: translateY(-10vh) rotate(0deg);
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
     }
   </style>
 </head>
 
 <body>
 
-<h1 id="title">⏳ Countdown to Your Birthday</h1>
-<div id="countdown"></div>
+  <div id="countdown">05:00</div>
 
-<div id="birthday" class="hidden">
-  <h1>🎉 HAPPY BIRTHDAY MY LOVE 🎉</h1>
-  <p>You make my world better every single day 💖</p>
-  <button onclick="showNext()">Click me 💌</button>
-</div>
+  <script>
+    // ===== COUNTDOWN (5 minutes for testing) =====
+    let time = 5 * 60;
+    const countdownEl = document.getElementById("countdown");
 
-<div id="next" class="hidden">
-  <h2>Why I Like You ❤️</h2>
-  <p>You are kind, caring, and make me smile even on bad days.</p>
-</div>
+    const timer = setInterval(() => {
+      const minutes = Math.floor(time / 60);
+      const seconds = time % 60;
+      countdownEl.textContent =
+        `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
 
-<script>
-  const birthdayTime = new Date(new Date().getTime() + 5*60*1000); // 5 minutes from now
-  const countdown = document.getElementById("countdown");
-  const birthday = document.getElementById("birthday");
+      time--;
 
-  setInterval(() => {
-    const now = new Date();
-    const diff = birthdayTime - now;
+      if (time < 0) {
+        clearInterval(timer);
+        countdownEl.style.display = "none";
+        startCelebration();
+      }
+    }, 1000);
 
-    if (diff <= 0) {
-      countdown.classList.add("hidden");
-      birthday.classList.remove("hidden");
-      document.getElementById("title").innerText = "";
-    } else {
-      const hrs = Math.floor(diff / (1000 * 60 * 60));
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      countdown.innerText = `${hrs}h ${mins}m ${secs}s`;
+    // ===== START CONFETTI + MESSAGES =====
+    function startCelebration() {
+      startConfetti();
+      startMessages();
     }
-  }, 1000);
 
-  function showNext() {
-    document.getElementById("next").classList.remove("hidden");
-  }
-</script>
+    // ===== CONFETTI =====
+    function startConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+          `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+      }
+    }
+
+    // ===== LOVE SPAM MESSAGES =====
+    const messages = [
+      "Happy Birthday Love 💖",
+      "I Love You Forever ♾️",
+      "You're My Everything 🥺",
+      "My Heart Is Yours 💕",
+      "Best Boyfriend Ever 😭💗",
+      "Forever & Always 💞",
+      "You Make Me So Happy 🫶",
+      "Mine Always 💌"
+    ];
+
+    function startMessages() {
+      setInterval(() => {
+        const msg = document.createElement("div");
+        msg.classList.add("message");
+        msg.textContent = messages[Math.floor(Math.random() * messages.length)];
+        msg.style.left = Math.random() * 80 + "vw";
+        msg.style.fontSize = (Math.random() * 10 + 18) + "px";
+        document.body.appendChild(msg);
+
+        setTimeout(() => {
+          msg.remove();
+        }, 6000);
+      }, 400);
+    }
+  </script>
 
 </body>
 </html>
